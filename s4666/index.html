@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101214">
+<title>2018 Jeep Wrangler Unlimited Sahara 4×4 • Lebada Motors</title>
+<meta name="description" content="Take the wheel of an interactive walkaround. Spin this Wrangler, try a simulated roof switch and explore the actual cabin at Lebada Motors in Cambridge, Ontario. Stock S4666.">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="shell bar">
+ <button class="brand" aria-label="Lebada Motors • back to the start" data-go="home"><img alt="Lebada Motors" data-file="logo.webp"><img alt="" data-file="logo.webp"></button>
+ <span class="local"><i data-icon="pin"></i>Cambridge, ON</span>
+ <nav><button aria-label="36 photos" data-go="gallery"><i data-icon="image"></i><span>36 photos</span></button><button aria-label="Vehicle specs" data-go="info"><i data-icon="spec"></i><span>Specs</span></button>
+ <button class="listbtn" data-go="contact" title="My test-drive list" aria-label="My test-drive list"><i data-icon="save"></i><b id="count" hidden>0</b></button>
+ <button data-go="contact" class="btn primary"><span>Ask about a test drive</span><i data-icon="ne"></i></button></nav>
+</div></header>
+<main class="shell">
+ <div class="hero" id="hero">
+  <section id="stage" aria-label="Interactive video player">
+   <div class="frame" id="frame">
+    <video id="film" playsinline preload="metadata" aria-label="2018 Wrangler walkaround with instrumental music. The adjacent panel describes each scene."></video>
+    <div id="pins"></div>
+    <div class="mode" id="mode" hidden></div>
+    <div class="tophud">
+     <div class="badge" id="badge"></div>
+     <div class="tools"><button class="orb" id="hidepins" aria-label="Hide feature markers" title="Hide feature markers" aria-pressed="true"><i data-icon="spot"></i></button><button class="orb" id="sound"></button><button id="full" class="orb" data-go="full" aria-label="Expand view" title="Expand view"><i data-icon="expand"></i></button></div>
+    </div>
+    <div id="bottom">
+     <div class="player"><button id="play" class="primary btn"></button><span class="time" id="time">00:00 / 00:58</span><span id="pinTip">Tap a <b>+</b> to explore</span><button class="orb" id="next" data-go="next" aria-label="Next chapter" title="Next chapter"><i data-icon="skip"></i></button></div>
+     <div class="track" id="track"><span id="ticks"></span><input type="range" aria-label="Time in video" id="seek" min="0" max="57.73" step=".01" value="0"></div>
+    </div>
+   </div>
+  </section>
+  <aside id="side"><div class="terrain"></div><div id="panel"></div></aside>
+ </div>
+ <div class="chaphead"><h2>Explore by chapter</h2><div class="rule"></div><span id="chapterCount"></span><button class="sm" data-go="prev" aria-label="Previous chapter"><i data-icon="prev"></i></button><button class="sm" data-go="next" aria-label="Next chapter"><i data-icon="right"></i></button></div>
+ <div id="rail" aria-label="Jump to a chapter"></div>
+ <div class="subbar"><span><b id="dot"></b> Granite Crystal Metallic</span><span>Stock #S4666</span><button class="plain" data-go="pdf"><i data-icon="doc"></i>Factory sticker</button><button class="plain" data-go="listing">View live listing<i data-icon="ne"></i></button></div>
+</main>
+<dialog id="dialog"><div id="inside"></div><button class="orb close" data-go="close" aria-label="Close"><i data-icon="x"></i></button></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body></html>
