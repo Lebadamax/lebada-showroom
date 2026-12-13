@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+<meta name="theme-color" content="#0b1120">
+<title>Pickup Day | Lebada Motors</title>
+<meta name="description" content="Play Pickup Day: walk the Lebada Motors lot in Cambridge, Ontario, unlock your ride and take the long way home. 2235 Eagle St N.">
+<link rel="canonical" href="https://showroom.lebadamotors.com/pickup-day/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lebada Motors">
+<meta property="og:url" content="https://showroom.lebadamotors.com/pickup-day/">
+<meta property="og:title" content="Pickup Day | Lebada Motors">
+<meta property="og:description" content="Your new ride just unlocked. Play Pickup Day, then browse the lot at LebadaMotors.com. 2235 Eagle St N, Cambridge.">
+<meta property="og:image" content="https://showroom.lebadamotors.com/pickup-day/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pickup Day | Lebada Motors">
+<meta name="twitter:description" content="Your new ride just unlocked. Play Pickup Day, then browse the lot at LebadaMotors.com.">
+<meta name="twitter:image" content="https://showroom.lebadamotors.com/pickup-day/og.jpg">
+
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="mark.png" type="image/png">
+<link rel="preload" href="2.ttf" as="font" type="font/ttf" crossorigin>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:fixed"><defs>
+<symbol id="key" viewBox="0 0 24 24"><circle cx="15.5" cy="8.5" r="6"/><path d="m11.3 12.7-9 9m3.3-3.3 2.8 2.8M8 16l1.9 1.9"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Z M16 8.8c1.6 1.5 1.6 5 0 6.4 M19 5.6c3.6 3.6 3.6 9.2 0 12.8"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Z M16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.5 7.5M3 4v7h7"/></symbol>
+<symbol id="wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><circle cx="12" cy="12" r="2"/><path d="M3 10h18M12 14v7"/></symbol>
+<symbol id="done" viewBox="0 0 24 24"><path d="m3 13 6 6L21 5"/></symbol>
+</defs></svg>
+<main id="main" data-state="home">
+ <picture id="art"><source media="(max-aspect-ratio: 4/5)" srcset="mobile.webp"><img alt="" src="cover.webp" fetchpriority="high"></picture>
+ <canvas id="game" hidden aria-label="Driveway at Lebada Motors in Cambridge"></canvas>
+ <div id="scrim"></div>
+ <header>
+  <img class="logo" src="brand.png" alt="Lebada Motors">
+  <nav>
+   <button class="round" id="soundBtn" title="Mute sound" aria-label="Mute sound"><svg><use href="#sound"/></svg></button>
+   <button class="round" id="fullBtn" title="Full screen" aria-label="Full screen"><svg><use href="#full"/></svg></button>
+   <button class="round" id="pauseBtn" title="Pause" aria-label="Pause" hidden><svg><use href="#pause"/></svg></button>
+  </nav>
+ </header>
+ <section id="home" class="intro">
+  <div class="eyebrow"><svg><use href="#pin"/></svg> Cambridge, Ontario</div>
+  <h1>Pickup<br><span>Day</span></h1>
+  <p>Your ride is ready.</p>
+  <div class="actions">
+   <button class="primary" id="start"><svg><use href="#key"/></svg>Start pickup</button>
+   <button class="secondary watch"><svg><use href="#play"/></svg>Watch ad<span class="time">0:25</span></button>
+  </div>
+ </section>
+ <div id="location">2235 Eagle St N <i></i> Cambridge, ON</div>
+ <div id="loading" hidden role="status"><div class="spinner"></div>Loading Eagle Street</div>
+ <section id="hud" hidden>
+  <div id="mission">
+   <div class="eyebrow" id="objective">Pickup day</div>
+   <h2 id="task">Find the red coupe</h2>
+   <div id="subtask"></div>
+  </div>
+  <div id="target" aria-hidden="true"><svg><use href="#key"/></svg><div id="metres"></div></div>
+  <div id="instrument"><canvas id="gps" width="336" height="336"></canvas><div id="telemetry"></div></div>
+  <div id="interact">
+   <div id="instruction">WASD or arrow keys to move</div>
+   <button class="primary" id="action">Walk to car</button>
+  </div>
+  <div id="touch" hidden><div id="stick"></div></div>
+ </section>
+ <section id="paused" class="intro" hidden>
+  <div class="eyebrow">Pickup day</div><h2 class="large">Paused</h2>
+  <p>Use the arrow keys to move, drag to look around or tap the gold button to follow the route.</p>
+  <div class="actions"><button id="resume" class="primary"><svg><use href="#play"/></svg>Resume</button><button class="secondary homeBtn">Main menu</button></div>
+ </section>
+ <section id="finish" class="intro" hidden>
+  <div class="eyebrow"><svg><use href="#done"/></svg> Pickup complete</div>
+  <h2 class="large">Take the<br>long way<br><span>home.</span></h2>
+  <p>100+ vehicles in stock. Financing for all credit types, subject to lender approval.</p>
+  <div class="actions">
+   <a class="primary" target="_blank" rel="noopener" href="https://www.lebadamotors.com/used/search.html">Browse vehicles</a>
+   <a class="secondary" target="_blank" rel="noopener" href="https://www.lebadamotors.com/one-minute-application.html">Apply for financing</a>
+  </div>
+  <div class="links"><button id="again"><svg><use href="#undo"/></svg> Play again</button><button class="homeBtn">Main menu</button></div>
+ </section>
+ <section id="movie" hidden aria-label="Pickup Day commercial">
+  <video id="player" playsinline preload="none" poster="mobile.webp" src="ad.mp4"></video>
+  <button class="round" id="closeBtn" title="Return to main menu" aria-label="Return to main menu"><svg><use href="#close"/></svg></button>
+  <div id="movieTask" hidden><button class="primary" id="movieAction">Unlock your ride</button></div>
+  <div id="movieHelp" role="status" hidden>This browser couldn’t play the film. <a href="ad.mp4" target="_blank" rel="noopener">Open the video</a></div>
+ </section>
+ <audio preload="none" id="music" src="music.mp3" loop></audio>
+</main>
+<script type="module" src="game.js"></script>
+</body></html>
